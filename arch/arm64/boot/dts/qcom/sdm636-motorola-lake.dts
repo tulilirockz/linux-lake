@@ -1,0 +1,67 @@
+
+
+
+/dts-v1/;
+
+#include <dt-bindings/arm/qcom,ids.h>
+#include "sdm636.dtsi"
+
+/ {
+	model = "Motorola Moto G7 Plus";
+	compatible = "qcom,sdm636-lake", "qcom,sdm636-moto", "qcom,sdm636";
+	chassis-type = "handset";
+
+	/* required for bootloader to select correct board */
+	qcom,msm-id = <QCOM_ID_SDM636 0x0>;
+	// qcom,board-id = <0x4A 0xC000>; # idk what to set this to
+
+	chosen {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		stdout-path = "framebuffer0";
+
+		framebuffer0: framebuffer@5c000000 {
+			compatible = "simple-framebuffer";
+			reg = <0 0x5c000000 0 (2340 * 1080 * 4)>;
+			width = <1080>;
+			height = <2340>;
+			stride = <(1080 * 4)>;
+			format = "a8r8g8b8";
+		};
+	};
+
+ 
+// [    0.000000] Reserved memory: reserved region for node 'wlan_msa_guard@85600000': base 0x0000000085600000, size 1 MiB
+// [    0.000000] Reserved memory: reserved region for node 'wlan_msa_mem@85700000': base 0x0000000085700000, size 1 MiB
+// [    0.000000] Reserved memory: reserved region for node 'removed_regions@85800000': base 0x0000000085800000, size 55 MiB
+// [    0.000000] Reserved memory: reserved region for node 'modem_fw_region@8ac00000': base 0x000000008ac00000, size 126 MiB
+// [    0.000000] Reserved memory: reserved region for node 'adsp_fw_region@92a00000': base 0x0000000092a00000, size 30 MiB
+// [    0.000000] Reserved memory: reserved region for node 'pil_mba_region@94800000': base 0x0000000094800000, size 2 MiB
+// [    0.000000] Reserved memory: reserved region for node 'splash_region@9d400000': base 0x000000009d400000, size 35 MiB
+// [    0.000000] Reserved memory: reserved region for node 'dfps_data_mem@0x9f7ff000': base 0x000000009f7ff000, size 0 MiB
+// [    0.000000] Reserved memory: reserved region for node 'buffer_region@94a00000': base 0x0000000094a00000, size 1 MiB
+// [    0.000000] Reserved memory: reserved region for node 'ramoops_mem_region': base 0x00000000af000000, size 0 MiB
+// [    0.000000] Reserved memory: reserved region for node 'tzlog_bck_region': base 0x00000000aefcf000, size 0 MiB
+// [    0.000000] Reserved memory: reserved region for node 'wdog_cpuctx_region': base 0x00000000aefd2000, size 0 MiB
+
+	reserved-memory {
+		// 0x46d00000 0x2200000
+
+		qseecom@86d00000 {
+			reg = <0x86d00000 0x2200000>;
+			no-map;
+		};
+
+		framebuffer@5c000000 {
+			reg = <0x00 0x5c000000 0x00 (2340 * 1080 * 4)>;
+			no-map;
+		};
+	};
+};
+
+// &tlmm {
+// 	gpio-reserved-ranges = <0 123>;
+// };
+
